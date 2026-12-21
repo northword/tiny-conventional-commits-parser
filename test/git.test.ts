@@ -36,4 +36,19 @@ describe('git', () => {
     expect(fs.existsSync(marker)).toBe(false)
     expect(result).toEqual([])
   })
+
+  it('filters log by multiple paths', () => {
+    const gitOnly = getGitLog(undefined, 'HEAD', ['src/git.ts'])
+    const readmeOnly = getGitLog(undefined, 'HEAD', ['README.md'])
+    const both = getGitLog(undefined, 'HEAD', ['src/git.ts', 'README.md'])
+
+    expect(gitOnly.length).toBeGreaterThan(0)
+    expect(readmeOnly.length).toBeGreaterThan(0)
+    expect(both).toEqual(expect.arrayContaining(gitOnly))
+    expect(both).toEqual(expect.arrayContaining(readmeOnly))
+  })
+
+  it('returns no commits for a nonexistent path', () => {
+    expect(getGitLog(undefined, 'HEAD', ['does-not-exist'])).toEqual([])
+  })
 })

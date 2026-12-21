@@ -39,7 +39,7 @@ export function getCurrentGitTag(): string | undefined {
  */
 const GIT_LOG_FORMAT = '%h|%s|%an|%ae|%ad|%b[GIT_LOG_COMMIT_END]'
 
-export function getGitLog(from: string | undefined, to = 'HEAD', path?: string): string[] {
+export function getGitLog(from: string | undefined, to = 'HEAD', paths?: string[]): string[] {
   // --end-of-options: a ref starting with "-" must not become a git option (e.g. --output=FILE)
   const range = from
     ? `${from}...${to}`
@@ -50,8 +50,8 @@ export function getGitLog(from: string | undefined, to = 'HEAD', path?: string):
     `--pretty=${GIT_LOG_FORMAT}`,
     '--end-of-options',
     range,
-    ...(path
-      ? ['--', path]
+    ...(paths?.length
+      ? ['--', ...paths]
       : []),
   ])
     .split('[GIT_LOG_COMMIT_END]\n')
