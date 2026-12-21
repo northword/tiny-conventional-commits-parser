@@ -1,25 +1,21 @@
-import { execSync } from 'node:child_process'
+import { execFileSync } from 'node:child_process'
 
-function execCommand(
-  cmd: string,
-  options?: { cwd?: string, throwOnError?: boolean },
-): string {
+// Run git without a shell: tag names and from/to/path are data, not shell text.
+function git(args: string[]): string {
   try {
-    return execSync(cmd, { encoding: 'utf8', cwd: options?.cwd }).trim()
+    return execFileSync('git', args, { encoding: 'utf8' }).trim()
   }
-  catch (error) {
-    if (options?.throwOnError)
-      throw error
+  catch {
     return ''
   }
 }
 
 export function getLastGitTag(): string | undefined {
-  return execCommand('git describe --tags --abbrev=0')?.split('\n').at(0) || undefined
+  return git(['describe', '--tags', '--abbrev=0'])?.split('\n').at(0) || undefined
 }
 
 export function getCurrentGitTag(): string | undefined {
-  return execCommand('git tag --points-at HEAD') || undefined
+  return git(['tag', '--points-at', 'HEAD']) || undefined
 }
 
 /**
@@ -44,11 +40,20 @@ export function getCurrentGitTag(): string | undefined {
 const GIT_LOG_FORMAT = '%h|%s|%an|%ae|%ad|%b[GIT_LOG_COMMIT_END]'
 
 export function getGitLog(from: string | undefined, to = 'HEAD', path?: string): string[] {
-  return execCommand(`git --no-pager log "${from
+  // --end-of-options: a ref starting with "-" must not become a git option (e.g. --output=FILE)
+  const range = from
     ? `${from}...${to}`
-    : to}" --pretty="${GIT_LOG_FORMAT}" ${path
-    ? `-- ${path}`
-    : ''}`)
+    : `${to}`
+  return git([
+    '--no-pager',
+    'log',
+    `--pretty=${GIT_LOG_FORMAT}`,
+    '--end-of-options',
+    range,
+    ...(path
+      ? ['--', path]
+      : []),
+  ])
     .split('[GIT_LOG_COMMIT_END]\n')
     .filter(Boolean)
 }
