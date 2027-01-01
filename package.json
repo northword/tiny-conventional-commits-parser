@@ -2,7 +2,7 @@
   "name": "tiny-conventional-commits-parser",
   "type": "module",
   "version": "0.1.2",
-  "packageManager": "pnpm@10.34.9",
+  "packageManager": "pnpm@10.34.11",
   "description": "A tiny conventional commits parser",
   "author": "northword <northword@outlook.com>",
   "license": "MIT",
@@ -48,10 +48,10 @@
     "eslint": "^10.17.0",
     "lint-staged": "^17.7.1",
     "simple-git-hooks": "^2.14.0",
-    "tsx": "^4.23.16",
+    "tsx": "^4.23.18",
     "typescript": "^6.0.3",
     "unbuild": "^3.6.1",
-    "vite": "^8.4.4",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   },
   "simple-git-hooks": {
