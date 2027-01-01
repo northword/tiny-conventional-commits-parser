@@ -42,7 +42,7 @@
     "prepare": "simple-git-hooks"
   },
   "devDependencies": {
-    "@antfu/eslint-config": "^10.0.0",
+    "@antfu/eslint-config": "^11.0.0",
     "@types/node": "^26.6.12",
     "bumpp": "^12.3.0",
     "eslint": "^10.17.0",
